@@ -1,104 +1,125 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>My To-Do List</title>
-<style>
-body {
-  font-family: Arial;
-  background: #eaf0ff;
-  text-align: center;
-  padding: 30px;
-}
-.container {
-  background: white;
-  padding: 25px;
-  max-width: 400px;
-  margin: auto;
-  border-radius: 15px;
-}
-input {
-  padding: 12px;
-  width: 65%;
-}
-button {
-  padding: 12px;
-  background: #1765d1;
-  color: white;
-  border: none;
-}
-li {
-  text-align: left;
-  padding: 12px;
-  margin: 8px;
-  background: #eef2ff;
-  list-style: none;
-}
-.done {
-  text-decoration: line-through;
-  color: gray;
-}
-.delete {
-  background: red;
-  float: right;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio website">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-<h1>My To-Do List</h1>
-<input id="taskInput" placeholder="Enter your task">
-<button onclick="addTask()">Add</button>
-<ul id="taskList"></ul>
-</div>
-<script>
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="logo" href="#home">MyPortfolio<span>.</span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-}
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">HELLO, I'M</p>
+        <h1>AMMU</h1>
+        <h2>B.Tech AI&DS student <span>&amp;</span> Future Engineer</h2>
+        <p class="intro">I'm a student who enjoys learning technology, solving problems, and building useful projects. Welcome to my portfolio!</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View My Work</a>
+          <a class="button secondary" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Profile illustration">
+        <div class="avatar">A</div>
+        <p class="card-caption">Curious mind. Creative ideas. Continuous learning.</p>
+      </div>
+    </section>
 
-function displayTasks() {
-  let list = document.getElementById("taskList");
-  list.innerHTML = "";
-  tasks.forEach((task, index) => {
-    let li = document.createElement("li");
-    let span = document.createElement("span");
-    span.textContent = task.text;
-    span.className = task.done ? "done" : "";
-    span.onclick = () => completeTask(index);
+    <section class="section soft-bg" id="about">
+      <div class="container">
+        <p class="eyebrow">GET TO KNOW ME</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-panel">
+          <p><p>I'm Ammu, a second-year B.Tech Artificial Intelligence and Data Science student at PSR Engineering College. I'm interested in learning new technologies, programming, and developing useful projects. My goal is to become a skilled engineer.</p><strong>B.Tech in Artificial Intelligence and Data Science</strong>. I am interested in web development and exploring how technology can solve everyday problems. My goal is to grow as an engineer by learning, practising, and creating projects.</p>
+        </div>
+      </div>
+    </section>
 
-    let btn = document.createElement("button");
-    btn.textContent = "X";
-    btn.className = "delete";
-    btn.onclick = () => deleteTask(index);
+    <section class="section container" id="skills">
+      <p class="eyebrow">WHAT I'M LEARNING</p>
+      <h2 class="section-title">My Skills</h2>
+      <div class="skill-grid">
+       <article class="skill-card"><span>01</span><h3>Python</h3></article>
 
-    li.append(span, btn);
-    list.appendChild(li);
-  });
-}
+<article class="skill-card"><span>02</span><h3>Java</h3></article>
 
-function addTask() {
-  let input = document.getElementById("taskInput");
-  if (input.value.trim() === "") return;
-  tasks.push({text: input.value, done: false});
-  input.value = "";
-  saveTasks();
-  displayTasks();
-}
+<article class="skill-card"><span>03</span><h3>C Programming</h3></article>
 
-function completeTask(index) {
-  tasks[index].done = !tasks[index].done;
-  saveTasks();
-  displayTasks();
-}
+<article class="skill-card"><span>04</span><h3>HTML & CSS</h3></article>
 
-function deleteTask(index) {
-  tasks.splice(index, 1);
-  saveTasks();
-  displayTasks();
-}
+<article class="skill-card"><span>05</span><h3>Data Science</h3></article>
 
-displayTasks();
-</script>
+<article class="skill-card"><span>06</span><h3>Communication</h3></article>
+      </div>
+    </section>
+
+    <section class="section soft-bg" id="projects">
+      <div class="container">
+        <p class="eyebrow">SOME OF MY WORK</p>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-number">PROJECT 01</div>
+            <h3>Personal Portfolio Website</h3>
+            <p>A responsive website introducing me, my skills, and ways to connect.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-number">PROJECT 02</div>
+            <h3>Smart College Bus Tracker</h3>
+            <p>A student-focused concept for viewing bus routes and estimated arrival information.</p>
+            <div class="tags"><span>Project Idea</span><span>UI/UX</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container contact-section" id="contact">
+      <p class="eyebrow">LET'S CONNECT</p>
+      <h2 class="section-title">Contact Me</h2>
+      <p>Have a project idea or want to connect? You can reach me through the links below.</p>
+      <div class="contact-links">
+        <a href="mailto:nandhinimariappan2007@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/nandhini-mariappan-2b2936426" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/in/nandhini-mariappan-2b2936426s" target="_blank" rel="noopener noreferrer">https://github.com/inammmu/ammu</a>
+      </div>
+      <p class="edit-note">Replace the sample email and profile links with your own details.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> AMMU. Built with HTML &amp; CSS.</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("show");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
